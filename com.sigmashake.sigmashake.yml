@@ -1,0 +1,54 @@
+app-id: com.sigmashake.sigmashake
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: sigmashake-desktop
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # Persist SigmaShake state without granting blanket home access. Host project
+  # access must go through portal/user-selected paths for Flathub builds.
+  - --filesystem=~/.sigmashake:create
+  - --talk-name=org.freedesktop.Notifications
+  # Tray icon under Wayland compositors that support the StatusNotifier spec.
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # WebKitGTK renders a blank webview under the dmabuf renderer on the NVIDIA +
+  # flatpak path; force the GL fallback so the dashboard is visible.
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+modules:
+  - name: sigmashake-desktop
+    buildsystem: simple
+    sources:
+      - type: archive
+        url: https://download.sigmashake.com/desktop/wails/SigmaShakeDesktop-1.0.8-linux-x64.tar.gz
+        sha256: 0709dba24e3a4612568b1ae3521632fed0f9caff05ebe3b092f44e347e75748c
+        strip-components: 1
+      - type: file
+        path: com.sigmashake.sigmashake.desktop
+      - type: file
+        path: com.sigmashake.sigmashake.metainfo.xml
+      - type: file
+        path: icon-256.png
+      - type: file
+        path: license.txt
+      - type: script
+        dest-filename: sigmashake-desktop
+        commands:
+          - 'exec /app/lib/SigmaShakeDesktop/SigmaShakeDesktop "$@"'
+    build-commands:
+      - mkdir -p /app/lib/SigmaShakeDesktop
+      - cp -r SigmaShakeDesktop binaries /app/lib/SigmaShakeDesktop/
+      - chmod 755 /app/lib/SigmaShakeDesktop/SigmaShakeDesktop
+      - chmod 755 /app/lib/SigmaShakeDesktop/binaries/ssg
+      - install -Dm755 sigmashake-desktop /app/bin/sigmashake-desktop
+      - install -Dm644 com.sigmashake.sigmashake.desktop /app/share/applications/com.sigmashake.sigmashake.desktop
+      - install -Dm644 com.sigmashake.sigmashake.metainfo.xml /app/share/metainfo/com.sigmashake.sigmashake.metainfo.xml
+      - install -Dm644 icon-256.png /app/share/icons/hicolor/256x256/apps/com.sigmashake.sigmashake.png
+      - install -Dm644 license.txt /app/share/licenses/com.sigmashake.sigmashake/license.txt

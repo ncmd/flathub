@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.sigmashake.sigmashake</id>
+  <name>SigmaShake Desktop</name>
+  <summary>AI agent guardrails for your desktop — no terminal required</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="com.sigmashake">
+    <name>SigmaShake</name>
+  </developer>
+  <launchable type="desktop-id">com.sigmashake.sigmashake.desktop</launchable>
+  <description>
+    <p>
+      SigmaShake Desktop wraps the ssg governance CLI in a native tray
+      application. It watches every tool call your AI coding agents make
+      (Claude Code, Codex, Gemini CLI, Cursor, Copilot, and any other
+      MCP-compatible assistant), evaluates each call against your rules in
+      under 2&#8239;ms, and asks for approval before anything risky runs.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Local approval dashboard at 127.0.0.1:5599</li>
+      <li>Per-user install — no admin elevation</li>
+      <li>No telemetry by default</li>
+      <li>Bundled ssg engine with signed updates from the native Wails desktop channel</li>
+    </ul>
+  </description>
+  <url type="homepage">https://sigmashake.com</url>
+  <url type="bugtracker">https://github.com/sigmashakeinc/desktop/issues</url>
+  <url type="help">https://docs.sigmashake.com</url>
+  <url type="vcs-browser">https://github.com/sigmashakeinc/desktop</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>SigmaShake Desktop governance dashboard</caption>
+      <image>https://docs.sigmashake.com/img/screenshots/dashboard-home.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>ai</keyword>
+    <keyword>agent</keyword>
+    <keyword>governance</keyword>
+    <keyword>guardrails</keyword>
+    <keyword>security</keyword>
+  </keywords>
+  <content_rating type="oars-1.1">
+    <!-- No objectionable content of any kind is rendered by the app itself.
+         social-info: mild — the hub/plugin marketplace surfaces community-authored
+         rulesets (text content shared between users), but there is no chat,
+         audio/video sharing, or location sharing. money-purchasing: mild — the
+         dashboard shows a paid-subscription upgrade link (SigmaShake Pro,
+         external billing site), not an in-app purchase mechanism on this
+         platform. Everything else: none. -->
+    <content_attribute id="violence-cartoon">none</content_attribute>
+    <content_attribute id="violence-fantasy">none</content_attribute>
+    <content_attribute id="violence-realistic">none</content_attribute>
+    <content_attribute id="violence-bloodshed">none</content_attribute>
+    <content_attribute id="violence-sexual">none</content_attribute>
+    <content_attribute id="drugs-alcohol">none</content_attribute>
+    <content_attribute id="drugs-narcotics">none</content_attribute>
+    <content_attribute id="drugs-tobacco">none</content_attribute>
+    <content_attribute id="sex-nudity">none</content_attribute>
+    <content_attribute id="sex-themes">none</content_attribute>
+    <content_attribute id="language-profanity">none</content_attribute>
+    <content_attribute id="language-humor">none</content_attribute>
+    <content_attribute id="language-discrimination">none</content_attribute>
+    <content_attribute id="social-chat">none</content_attribute>
+    <content_attribute id="social-info">mild</content_attribute>
+    <content_attribute id="social-audio">none</content_attribute>
+    <content_attribute id="social-location">none</content_attribute>
+    <content_attribute id="social-contacts">none</content_attribute>
+    <content_attribute id="money-purchasing">mild</content_attribute>
+    <content_attribute id="money-gambling">none</content_attribute>
+    <content_attribute id="money-advertising">none</content_attribute>
+  </content_rating>
+  <releases>
+    <release version="1.0.8" date="2026-07-04"/>
+  </releases>
+</component>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SigmaShake Desktop
+GenericName=AI Agent Governance
+Comment=Premium AI agent guardrails dashboard.
+Exec=sigmashake-desktop %U
+Terminal=false
+Icon=com.sigmashake.sigmashake
+StartupWMClass=SigmaShake Desktop
+StartupNotify=true
+Categories=Development;
+Keywords=ai;agent;governance;guardrails;security;claude;codex;cursor;

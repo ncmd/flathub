@@ -1,0 +1,8 @@
+SigmaShake Desktop is proprietary software.
+
+Use of SigmaShake Desktop and the bundled ssg engine is governed by the
+SigmaShake terms at:
+
+https://sigmashake.com/terms
+
+An active paid SigmaShake subscription is required to operate the product.
